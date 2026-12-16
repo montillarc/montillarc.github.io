@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — MontillaRC Growth Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --border: #283347;
+      --text: #f3f6fc;
+      --muted: #b0bdd3;
+      --blue: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #0b0f17;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    header a { color: var(--muted); text-decoration: none; margin-left: 18px; font-weight: 500; }
+    header a:hover, header a.active { color: #fff; }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.9rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; color: #ffffff; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    a { color: var(--blue); }
+    .highlight {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>MontillaRC Growth Studio</strong></div>
+    <nav>
+      <a href="./index.html">Inicio</a>
+      <a href="./privacy.html" class="active">Política de Privacidad</a>
+      <a href="./terms.html">Condiciones del Servicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="panel">
+      <h1>Política de Privacidad</h1>
+      <p><strong>Última actualización:</strong> 16 de diciembre de 2026</p>
+      <p>
+        <strong>Responsable / Titular:</strong> Lefrancis Portes Montilla (operador como persona física / cuenta propia),
+        domiciliado en Calle Juan Vasquez No 42, Los Mina, Santo Domingo Este, Santo Domingo, República Dominicana.
+        Correo de contacto: <a href="mailto:lefrancis.portes@gmail.com">lefrancis.portes@gmail.com</a>.
+      </p>
+
+      <div class="highlight">
+        <strong>Uso de los Servicios de APIs de YouTube:</strong><br />
+        <strong>MontillaRC Growth Studio</strong> utiliza los <strong>Servicios de APIs de YouTube</strong> (YouTube Data API v3 y
+        YouTube Analytics API v2). Al autorizar y utilizar esta aplicación, los usuarios aceptan la
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>
+        (<a href="http://www.google.com/policies/privacy" target="_blank" rel="noopener noreferrer">http://www.google.com/policies/privacy</a>)
+        y las
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Condiciones del Servicio de YouTube</a>
+        (<a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">https://www.youtube.com/t/terms</a>).
+      </div>
+
+      <h2>1. Qué datos accedemos y recopilamos mediante la API de YouTube</h2>
+      <p>
+        La aplicación se autentica mediante OAuth 2.0 utilizando únicamente los permisos autorizados por el propietario del canal
+        (<code>youtube</code>, <code>youtube.force-ssl</code> y <code>yt-analytics.readonly</code>) para operar el canal
+        <strong>@MontillaRC</strong> (<code>UC5e-lqk8OeEO70UVlzAVBXg</code>):
+      </p>
+      <ul>
+        <li><strong>Datos del canal y metadatos de videos/Lives:</strong> títulos, descripciones, etiquetas, categorías, miniaturas, playlists y estado de transmisiones en directo.</li>
+        <li><strong>Métricas de rendimiento y analítica propia:</strong> vistas, tiempo promedio de visualización, retención de audiencia y fuentes de tráfico desde YouTube Analytics API v2.</li>
+        <li><strong>Comentarios y chat en vivo:</strong> mensajes de chat en vivo y comentarios públicos de los videos del canal para análisis de audiencia y publicación de mensajes de bienvenida del propio canal.</li>
+        <li><strong>Información pública de referencia competitiva:</strong> resultados públicos de búsqueda y estadísticas públicas agregadas mediante <code>search.list</code> y <code>videos.list</code> para detectar oportunidades temáticas.</li>
+      </ul>
+
+      <h2>2. Cómo usamos y almacenamos la información</h2>
+      <ul>
+        <li><strong>Uso interno exclusivo del creador:</strong> Todos los datos se usan únicamente para programar transmisiones en vivo, subir videos del propio canal, optimizar metadatos SEO y generar reportes internos en la estación local del titular.</li>
+        <li><strong>Almacenamiento local controlado:</strong> Los tokens OAuth 2.0 (<code>config/token_youtube_analytics.json</code>) y los reportes analíticos generados (<code>reports/</code>) permanecen almacenados localmente en el entorno privado del propietario y nunca se publican en repositorios públicos.</li>
+        <li><strong>No compartimos ni vendemos datos:</strong> MontillaRC Growth Studio no vende, alquila, transfiere ni comparte datos de la API de YouTube con terceros, corredores de datos ni redes publicitarias.</li>
+        <li><strong>Actualización y frescura:</strong> Los datos cacheados o exportados en reportes locales se regeneran bajo demanda y no se utilizan para construir perfiles de usuarios externos.</li>
+      </ul>
+
+      <h2>3. Revocación de acceso y eliminación de datos</h2>
+      <p>
+        El titular o cualquier usuario autorizado mantiene control total sobre sus datos y puede revocar el acceso de
+        <strong>MontillaRC Growth Studio</strong> a sus datos de Google/YouTube en cualquier momento desde la página de
+        configuración de seguridad de Google:
+      </p>
+      <p>
+        🔗 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>
+      </p>
+      <p>
+        Además, para solicitar la <strong>eliminación total e inmediata</strong> de cualquier token OAuth almacenado localmente,
+        reportes analíticos o registros en caché, el usuario puede eliminar el archivo local de credenciales o escribir a
+        <a href="mailto:lefrancis.portes@gmail.com">lefrancis.portes@gmail.com</a>; todas las copias locales se eliminan en un plazo máximo de 48 horas.
+      </p>
+
+      <h2>4. Cambios en esta Política de Privacidad</h2>
+      <p>
+        Si en el futuro cambiamos el alcance de los datos recopilados o su forma de procesamiento, actualizaremos esta página
+        con la nueva fecha de vigencia y solicitaremos nuevamente el consentimiento OAuth del titular antes de utilizar los nuevos alcances.
+      </p>
+
+      <h2>5. Contacto</h2>
+      <p>
+        Si tienes preguntas sobre esta Política de Privacidad o sobre el manejo de datos de YouTube API Services, escribe a
+        <a href="mailto:lefrancis.portes@gmail.com">lefrancis.portes@gmail.com</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <a href="./index.html">← Volver al inicio</a> ·
+    <a href="./terms.html">Condiciones del Servicio</a> ·
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>
+  </footer>
+</body>
+</html>

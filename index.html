@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MontillaRC Growth Studio — Herramienta Interna de Gestión y Analítica</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #283347;
+      --text: #f3f6fc;
+      --muted: #a6b3c9;
+      --accent: #ff2d20;
+      --blue: #3b82f6;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.96);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #ff2d20, #ff7a00);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active { color: #fff; }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    .hero {
+      background: linear-gradient(180deg, var(--surface) 0%, #0f1520 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 45, 32, 0.14);
+      border: 1px solid rgba(255, 45, 32, 0.35);
+      color: #ff8c85;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2.15rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 780px;
+    }
+    .yt-attribution {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .yt-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 20px;
+      background: #ff0000;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .compliance-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .compliance-box h2 { margin-top: 0; font-size: 1.2rem; }
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      color: #fff;
+      background: var(--surface-2);
+    }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 28px;
+      max-width: 1080px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">M</span>
+      <span>MontillaRC Growth Studio</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <a href="./index.html" class="active">Inicio</a>
+      <a href="./privacy.html">Política de Privacidad</a>
+      <a href="./terms.html">Condiciones del Servicio</a>
+      <a href="https://www.youtube.com/@MontillaRC" target="_blank" rel="noopener noreferrer">Canal @MontillaRC</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill">Herramienta Interna de Creador · Proyecto GCP montillarc-web</div>
+      <h1>MontillaRC Growth Studio</h1>
+      <p class="lead">
+        Plataforma interna operada por <strong>Lefrancis Portes Montilla</strong> para la administración técnica,
+        programación de transmisiones duales en directo (16:9 y 9:16), carga controlada de videos, gestión de
+        metadatos SEO y análisis de métricas del canal oficial <strong>@MontillaRC</strong>.
+      </p>
+      <div class="yt-attribution">
+        <span class="yt-icon" aria-hidden="true">▶</span>
+        <span>
+          Integración oficial con <strong>YouTube API Services</strong> (YouTube Data API v3 y YouTube Analytics API v2)
+          bajo autorización OAuth 2.0 del propietario del canal.
+        </span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>1. Gestión de Lives Duales (16:9 + 9:16)</h2>
+        <p>Automatiza la creación, programación y optimización técnica de transmisiones en vivo del canal:</p>
+        <ul>
+          <li>Configuración de baja latencia, inicio automático y claves RTMP separadas.</li>
+          <li>Carga de miniaturas personalizadas y metadatos (título, descripción, etiquetas y categoría).</li>
+          <li>Publicación de mensajes iniciales de bienvenida en el chat en vivo.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>2. Carga de Videos y Metadatos</h2>
+        <p>Asiste al propietario del canal en la publicación ordenada de contenido VOD:</p>
+        <ul>
+          <li>Subida reanudable con privacidad inicial controlada (`private` o `unlisted`) hasta revisión final.</li>
+          <li>Actualización de descripciones, capítulos, idioma y playlists propias del canal.</li>
+          <li>Lectura de estadísticas propias y reportes de retención para mejorar la programación.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>3. Uso Privado y Seguridad OAuth 2.0</h2>
+        <p>Esta herramienta no se vende ni se distribuye a terceros externos:</p>
+        <ul>
+          <li>Opera exclusivamente en la estación local del creador para el canal <code>UC5e-lqk8OeEO70UVlzAVBXg</code>.</li>
+          <li>Credenciales OAuth 2.0 almacenadas de forma aislada y bajo control directo del titular.</li>
+          <li>Cero venta, alquiler o cesión de datos de YouTube a terceros o anunciantes.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="compliance-box">
+      <h2>Cumplimiento con los Servicios de APIs de YouTube</h2>
+      <p>
+        Al utilizar <strong>MontillaRC Growth Studio</strong>, el usuario acepta quedar sujeto a las
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">Condiciones del Servicio de YouTube</a>
+        y reconoce el procesamiento conforme a la
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">Política de Privacidad de Google</a>.
+        Puedes consultar nuestra política completa sobre acceso, almacenamiento local, revocación de permisos y eliminación de datos en los enlaces oficiales:
+      </p>
+      <div class="links-row">
+        <a class="btn btn-primary" href="./privacy.html">Ver Política de Privacidad</a>
+        <a class="btn" href="./terms.html">Ver Condiciones del Servicio</a>
+        <a class="btn" href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Condiciones del Servicio de YouTube</a>
+        <a class="btn" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      © 2026 MontillaRC Growth Studio · Operado por Lefrancis Portes Montilla (Cuenta propia) · Santo Domingo Este, República Dominicana.
+    </div>
+    <div>
+      Contacto: <a href="mailto:lefrancis.portes@gmail.com">lefrancis.portes@gmail.com</a> ·
+      <a href="./privacy.html">Política de Privacidad</a> ·
+      <a href="./terms.html">Condiciones del Servicio</a>
+    </div>
+  </footer>
+</body>
+</html>
